@@ -143,10 +143,10 @@ subchart.map.prototype = import$(import$(Object.create(Object.prototype), subcha
       n = d.properties.name.replace(/台/g, "臺");
       d.properties.value = +mapData[n][yearIdx];
       return d.properties.node = this;
-    }).on('mouseover', function(d, i){
+    }).on('mouseover', function(e, d){
       this$.popup.clear();
       return this$.popup(d);
-    }).on('mouseout', function(d, i){
+    }).on('mouseout', function(e, d){
       return this$.popup();
     });
     scale = d3.scaleSequential(d3.interpolateCividis).domain([min, max]);

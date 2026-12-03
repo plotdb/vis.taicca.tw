@@ -44,12 +44,12 @@ timeline.prototype = import$(Object.create(Object.prototype), {
       return it;
     });
     z$.exit().remove();
-    z$.enter().append('rect').style('cursor', 'pointer').attr('x', 0).attr('y', -10).attr('width', this.box.size).attr('height', this.box.height).attr('fill', '#000').attr('fill-opacity', '0').on('mousedown', function(){
+    z$.enter().append('rect').style('cursor', 'pointer').attr('x', 0).attr('y', -10).attr('width', this.box.size).attr('height', this.box.height).attr('fill', '#000').attr('fill-opacity', '0').on('mousedown', function(e){
       var newTime;
       obj.resumable = aniloop.isRunning();
       aniloop.pause();
       obj.dragging = true;
-      newTime = obj.scale.invert(d3.mouse(this)[0]) * 1000;
+      newTime = obj.scale.invert(d3.pointer(e, this)[0]) * 1000;
       aniloop.setTime(newTime);
       return aniloop.render();
     });

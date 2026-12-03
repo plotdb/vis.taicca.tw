@@ -183,10 +183,10 @@ subchart.bubble.prototype = import$(import$(Object.create(Object.prototype), sub
     obj = this;
     x$ = d3.select(this.svg).selectAll('circle.bubble').data(this.data);
     x$.exit().remove();
-    x$.enter().append('circle').attr('class', 'bubble').on('mouseover', function(d, i){
+    x$.enter().append('circle').attr('class', 'bubble').on('mouseover', function(e, d){
       this$.popup.clear();
       return this$.popup(d);
-    }).on('mouseout', function(d, i){
+    }).on('mouseout', function(e, d){
       return this$.popup();
     });
     d3.select(this.svg).selectAll('circle.bubble').attr('cx', function(d, i){
@@ -201,10 +201,10 @@ subchart.bubble.prototype = import$(import$(Object.create(Object.prototype), sub
     });
     y$ = d3.select(this.svg).selectAll('g.label').data(this.data);
     y$.exit().remove();
-    y$.enter().append('g').on('mouseover', function(d, i){
+    y$.enter().append('g').on('mouseover', function(e, d){
       this$.popup.clear();
       return this$.popup(d);
-    }).on('mouseout', function(d, i){
+    }).on('mouseout', function(e, d){
       return this$.popup();
     }).attr('class', 'label').each(function(d, i){
       var this$ = this;

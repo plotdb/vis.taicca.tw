@@ -1,0 +1,36 @@
+//- module
+mixin xfc
+  .xfc.toolbar.d-flex.flex-column.h-100
+    .xfc-head.d-flex.px-3.py-2.border-bottom
+      .mr-2.text-left
+        .text-muted(style="font-size:12px",t) Category
+        .dropdown
+          .btn.btn-sm.btn-outline-secondary.dropdown-toggle.text-capitalize(ld="cur-cat",
+          style="min-width:5em",data-toggle="dropdown")
+          .dropdown-menu.shadow-sm(style="max-height:50vh;overscroll-behavior:contain;overflow-y:scroll")
+            .dropdown-item.text-capitalize(ld-each="category")
+      .mr-2.text-left
+        .text-muted(style="font-size:12px",t) Subset
+        .dropdown.mr-2
+          .btn.btn-sm.btn-outline-secondary.dropdown-toggle.text-capitalize(ld="cur-subset",
+          style="min-width:5em",data-toggle="dropdown")
+          .dropdown-menu.shadow-sm(style="max-height:50vh;overscroll-behavior:contain;overflow-y:scroll")
+            .dropdown-item.text-capitalize(ld-each="subset")
+      .flex-grow-1.text-left
+        .text-muted(style="font-size:12px",t) Name
+        input.form-control.form-control-sm(ld="search", placeholder="Search...")
+      .text-nowrap
+        .text-muted(style="font-size:12px") &nbsp;
+        .btn.btn-sm.btn-text.mx-2(t) or
+        .btn.btn-sm.btn-outline-secondary.btn-upload(ld="upload-button")
+          span(t) Use Your Own Font
+          input(type="file",ld="upload")
+          i.i-lock.ml-2
+      .ml-2
+        .text-muted(style="font-size:12px") &nbsp;
+        .btn.btn-sm.btn-outline-secondary(t,ld="cancel") Cancel
+    .xfc-content.flex-grow-1(style="overflow-y:hidden"): div(ld="font-list",style="max-height:100%")
+      .xfc-font(ld-each="font")
+        .preview(ld="preview")
+        .name(ld="name")
+    block

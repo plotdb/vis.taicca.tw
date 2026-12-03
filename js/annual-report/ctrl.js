@@ -689,14 +689,14 @@ Ctrl.prototype = import$(import$(Object.create(Object.prototype), renderInterfac
   },
   prepare: function(){
     var this$ = this;
-    d3.select(this.svg.trend).on('click', function(){
+    d3.select(this.svg.trend).on('click', function(e){
       if (+getComputedStyle(this$.view.get('popup')).opacity === 1) {
         return this$.unpopup();
       }
-      if (ld$.parent(d3.event.target, '.legend')) {
+      if (ld$.parent(e.target, '.legend')) {
         return;
       }
-      if (!ld$.parent(d3.event.target, '.bands') && !ld$.parent(d3.event.target, '.stack')) {
+      if (!ld$.parent(e.target, '.bands') && !ld$.parent(e.target, '.stack')) {
         return;
       }
       this$.ldcv["subchart"].toggle(true);
@@ -707,9 +707,9 @@ Ctrl.prototype = import$(import$(Object.create(Object.prototype), renderInterfac
       this$.highlight().cancel();
       return this$.render();
     });
-    return d3.select(this.svg.trend).on('mousemove', function(){
+    return d3.select(this.svg.trend).on('mousemove', function(e){
       var m, popup, range, x, y, band, pts, pt;
-      m = d3.mouse(this$.svg.trend);
+      m = d3.pointer(e, this$.svg.trend);
       if (!this$.scale.x) {
         return;
       }
@@ -976,7 +976,7 @@ Ctrl.prototype = import$(import$(Object.create(Object.prototype), renderInterfac
       return it;
     });
     x$.exit().remove();
-    x$.enter().append('g').attr('class', 'legend text-sm').style('cursor', 'pointer').call(legend).selectAll('g.cell').on('click', function(d){
+    x$.enter().append('g').attr('class', 'legend text-sm').style('cursor', 'pointer').call(legend).selectAll('g.cell').on('click', function(e, d){
       return this$.toggleActiveCategories(d);
     });
     d3.select(this.svg.trend).selectAll('g.legend').call(legend);
